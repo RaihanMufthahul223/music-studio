@@ -1,0 +1,10 @@
+# Prevent PHP and other script execution in this directory
+<FilesMatch "\.(php|php3|php4|php5|phtml|pl|py|jsp|asp|htm|html|shtml|sh|cgi)$">
+    SetHandler default-handler
+</FilesMatch>
+
+# Disable execution via Options
+Options -ExecCGI
+
+# Prevent listing
+Options -Indexes

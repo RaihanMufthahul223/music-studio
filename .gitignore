@@ -1,0 +1,22 @@
+# Dependency directories
+/vendor/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Environment & Config (sensitif)
+config/database.php
+
+# Uploaded files (jangan commit file user)
+uploads/avatars/*
+uploads/covers/*
+uploads/music/*
+
+# Kecualikan .gitkeep agar folder tetap ada di repo
+!uploads/avatars/.gitkeep
+!uploads/covers/.gitkeep
+!uploads/music/.gitkeep
+
+# Log files
+*.log
