@@ -83,26 +83,57 @@
             <?php endif; ?>
 
             <!-- Tracklist -->
-            <div class="card mb-6">
+            <div class="card no-hover mb-6">
                 <div class="card-body">
-                    <h2 class="mb-4"><i class="fa-solid fa-list"></i> Tracklist</h2>
+                    <h2 class="mb-2"><i class="fa-solid fa-list-music"></i> Tracklist</h2>
+                    <p class="mb-4" style="font-size:0.85rem; color:var(--text-muted);"><?= count($tracks) ?> track<?= count($tracks) != 1 ? 's' : '' ?></p>
                     <?php if (count($tracks) > 0): ?>
-                        <ul style="list-style: none;">
+                        <?php
+                            $js_tracks = json_encode(array_map(function($t) use ($album) {
+                                return [
+                                    'src'    => 'uploads/music/' . $t['audio_file'],
+                                    'title'  => $t['title'],
+                                    'artist' => $album['artist_name'],
+                                    'cover'  => 'uploads/covers/' . $album['cover_image'],
+                                ];
+                            }, $tracks));
+                        ?>
+                        <script>var albumPlaylist = <?= $js_tracks ?>;</script>
+
+                        <!-- Play All button -->
+                        <div class="mb-4">
+                            <button class="btn btn-primary" onclick="NeedlePlayer.load(albumPlaylist, 0)" style="gap:0.5rem;">
+                                <i class="fa-solid fa-circle-play"></i> Play All
+                            </button>
+                        </div>
+
+                        <div id="trackList">
                             <?php foreach ($tracks as $index => $track): ?>
-                                <li class="mb-4 audio-player-container">
-                                    <div style="width: 30px; font-weight: bold; color: var(--text-muted);"><?= $index + 1 ?></div>
-                                    <div style="flex: 1;">
-                                        <p style="font-weight: 600; margin-bottom: 0.5rem;"><?= htmlspecialchars($track['title']) ?></p>
-                                        <audio controls style="width: 100%;">
-                                            <source src="uploads/music/<?= htmlspecialchars($track['audio_file']) ?>" type="audio/mpeg">
-                                            Your browser does not support the audio element.
-                                        </audio>
-                                    </div>
-                                </li>
+                                <div class="track-row" id="track-row-<?= $index ?>"
+                                     onclick="NeedlePlayer.toggleTrack(albumPlaylist, <?= $index ?>)">
+
+                                    <!-- Number / Equalizer indicator -->
+                                    <span class="track-num">
+                                        <span class="track-num-default"><?= $index + 1 ?></span>
+                                        <span class="track-eq" style="display:none;">
+                                            <i class="fa-solid fa-wave-square" style="font-size:0.7rem;"></i>
+                                        </span>
+                                    </span>
+
+                                    <!-- Title -->
+                                    <span class="track-title"><?= htmlspecialchars($track['title']) ?></span>
+
+                                    <!-- Play / Pause button (appears on hover/playing) -->
+                                    <button class="btn-track-play"
+                                            title="<?= htmlspecialchars($track['title']) ?>"
+                                            onclick="event.stopPropagation(); NeedlePlayer.toggleTrack(albumPlaylist, <?= $index ?>)">
+                                        <i class="fa-solid fa-play track-play-icon"></i>
+                                    </button>
+                                </div>
                             <?php endforeach; ?>
-                        </ul>
+                        </div>
                     <?php else: ?>
-                        <p style="color: var(--text-muted);">No tracks available for this album.</p>
+                        <p style="color: var(--text-muted); padding: 1rem 0;">No tracks available for this album.</p>
                     <?php endif; ?>
                 </div>
             </div>
