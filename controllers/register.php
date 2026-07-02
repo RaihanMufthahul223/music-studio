@@ -27,8 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = "Username must be between 3 and 30 characters.";
         } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $error = "Please enter a valid email address.";
-        } elseif (strlen($password) < 6) {
-            $error = "Password must be at least 6 characters.";
+        } elseif (strlen($password) < 8 || !preg_match('/[A-Z]/', $password) || !preg_match('/[a-z]/', $password) || !preg_match('/[0-9]/', $password) || !preg_match('/[^A-Za-z0-9]/', $password)) {
+            $error = "Password must be at least 8 characters and contain at least one uppercase letter, one lowercase letter, one number, and one special character.";
         } elseif (!in_array($role, ['member', 'artist'])) {
             $error = "Invalid role selected.";
         } else {
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $hashed = password_hash($password, PASSWORD_DEFAULT);
                 $stmt = $pdo->prepare("INSERT INTO users (username, email, password_hash, role) VALUES (?, ?, ?, ?)");
                 if ($stmt->execute([$username, $email, $hashed, $role])) {
-                    $success = "Registration successful! You can now <a href='index.php?page=login'>login here</a>.";
+                    $success = "Registration successful! You can now login.";
                 } else {
                     $error = "Registration failed. Please try again.";
                 }

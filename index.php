@@ -1,5 +1,18 @@
 <?php
 // index.php - Front Controller Router
+
+// 1. Security Headers
+header("X-Frame-Options: DENY");
+header("X-Content-Type-Options: nosniff");
+header("X-XSS-Protection: 1; mode=block");
+header("Referrer-Policy: strict-origin-when-cross-origin");
+header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://ui-avatars.com https://via.placeholder.com; media-src 'self'; connect-src 'self';");
+
+// 2. Database Auto-Migration
+require_once 'config/database.php';
+require_once 'database/database_update.php';
+
+// 3. CSRF & Session Setup
 require_once 'includes/csrf.php';
 
 // Whitelist of allowed pages
@@ -15,7 +28,8 @@ $allowed_pages = [
     'manage_users' => 'controllers/manage_users.php',
     'edit_album' => 'controllers/edit_album.php',
     'delete_album' => 'controllers/delete_album.php',
-    'logout' => 'controllers/logout.php'
+    'logout' => 'controllers/logout.php',
+    'favorite_track' => 'controllers/favorite_track.php'
 ];
 
 // Get the requested page, default to 'home'
@@ -34,3 +48,4 @@ if (array_key_exists($page, $allowed_pages)) {
     exit;
 }
 ?>
+

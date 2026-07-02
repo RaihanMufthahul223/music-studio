@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$stmt = $pdo->query("SELECT id, username, email, role, created_at FROM users ORDER BY created_at DESC");
+$stmt = $pdo->query("SELECT id, username, email, role, avatar, created_at FROM users ORDER BY created_at DESC");
 $users = $stmt->fetchAll();
 
 include 'views/manage_users_view.php';

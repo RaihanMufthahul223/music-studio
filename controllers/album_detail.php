@@ -29,6 +29,14 @@ $tracks = $stmt->fetchAll();
 $user_id  = $_SESSION['user_id'] ?? null;
 $is_admin = ($_SESSION['role'] ?? '') === 'admin';
 
+// Fetch user's track favorites for highlighting liked tracks
+$user_favorites = [];
+if ($user_id) {
+    $stmt = $pdo->prepare("SELECT track_id FROM track_favorites WHERE user_id = ?");
+    $stmt->execute([$user_id]);
+    $user_favorites = $stmt->fetchAll(PDO::FETCH_COLUMN);
+}
+
 $reviews_query = $is_admin
     ? "SELECT r.*, u.username, u.avatar FROM reviews r JOIN users u ON r.user_id = u.id WHERE r.album_id = ? ORDER BY r.created_at DESC"
     : "SELECT r.*, u.username, u.avatar FROM reviews r JOIN users u ON r.user_id = u.id WHERE r.album_id = ? AND r.flagged = 0 ORDER BY r.created_at DESC";

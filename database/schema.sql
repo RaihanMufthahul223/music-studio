@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS tracks (
     title VARCHAR(100) NOT NULL,
     audio_file VARCHAR(255) NOT NULL,
     track_number INT DEFAULT 1,
+    lyrics TEXT DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (album_id) REFERENCES albums(id) ON DELETE CASCADE
 );
@@ -58,3 +59,13 @@ CREATE TABLE IF NOT EXISTS collections (
 -- Insert an admin user: admin / admin123
 INSERT INTO users (username, email, password_hash, role) VALUES 
 ('admin', 'admin@needle.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin');
+
+CREATE TABLE IF NOT EXISTS track_favorites (
+    user_id INT NOT NULL,
+    track_id INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, track_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (track_id) REFERENCES tracks(id) ON DELETE CASCADE
+);
+

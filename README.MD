@@ -1,8 +1,8 @@
-# 🎵 Needle - Music Review & Community Platform
+# 🎵 Music Studio - Music Review & Community Platform
 **Development Guide & Documentation**
 
 ## 📌 Deskripsi Proyek
-Needle adalah platform komunitas musik berbasis web yang dibangun menggunakan PHP Native. Platform ini berfokus pada kurasi, pengarsipan, dan diskusi mendalam mengenai berbagai rilis musik (dengan fokus pada genre spesifik seperti alternative rock, shoegaze, dan dream pop). Selain fitur ulasan, platform ini juga menyediakan ruang bagi musisi/band independen untuk mengunggah dan membagikan karya mereka.
+Music Studio adalah platform komunitas musik berbasis web yang dibangun menggunakan PHP Native. Platform ini berfokus pada kurasi, pengarsipan, dan diskusi mendalam mengenai berbagai rilis musik (dengan fokus pada genre spesifik seperti alternative rock, shoegaze, dan dream pop). Selain fitur ulasan, platform ini juga menyediakan ruang bagi musisi/band independen untuk mengunggah dan membagikan karya mereka.
 
 ## 🛠️ Tech Stack & Konvensi
 *   **Backend:** PHP Native (versi 8.0+)
@@ -32,7 +32,7 @@ ARTIST: Semua hak Member + Akses ke form upload audio (upload_track.php) dan man
 ADMIN: Manajemen CRUD untuk tabel albums, moderasi tabel reviews (menyetujui/menghapus konten Flagged), manajemen users.
 
 ```text
-needle-music/
+Music Studio-music/
 │
 ├── assets/                 # File statis
 │   ├── css/

@@ -62,14 +62,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if (!password_verify($current, $row['password_hash'])) {
                 $error = "Current password is incorrect.";
-            } elseif (strlen($new_pass) < 6) {
-                $error = "New password must be at least 6 characters.";
+            } elseif (strlen($new_pass) < 8 || !preg_match('/[A-Z]/', $new_pass) || !preg_match('/[a-z]/', $new_pass) || !preg_match('/[0-9]/', $new_pass) || !preg_match('/[^A-Za-z0-9]/', $new_pass)) {
+                $error = "New password must be at least 8 characters and contain at least one uppercase letter, one lowercase letter, one number, and one special character.";
             } elseif ($new_pass !== $confirm) {
                 $error = "New passwords do not match.";
             } else {
                 $hashed = password_hash($new_pass, PASSWORD_DEFAULT);
                 $stmt   = $pdo->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
                 $stmt->execute([$hashed, $user_id]);
+                session_regenerate_id(true);
                 $success = "Password changed successfully.";
             }
         }
@@ -87,6 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } else {
                     $stmt = $pdo->prepare("UPDATE users SET email = ? WHERE id = ?");
                     $stmt->execute([$new_email, $user_id]);
+                    session_regenerate_id(true);
                     $success = "Email updated successfully.";
                 }
             }
@@ -120,6 +122,18 @@ $stmt = $pdo->prepare("
 ");
 $stmt->execute([$user_id]);
 $user_reviews = $stmt->fetchAll();
+
+// Fetch user's favorite tracks
+$stmt = $pdo->prepare("
+    SELECT f.*, t.title as track_title, t.audio_file, a.id as album_id, a.title as album_title, a.artist_name, a.cover_image
+    FROM track_favorites f
+    JOIN tracks t ON f.track_id = t.id
+    JOIN albums a ON t.album_id = a.id
+    WHERE f.user_id = ?
+    ORDER BY f.created_at DESC
+");
+$stmt->execute([$user_id]);
+$favorite_tracks = $stmt->fetchAll();
 
 include 'views/profile_view.php';
 ?>

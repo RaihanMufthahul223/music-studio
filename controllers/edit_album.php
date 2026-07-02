@@ -42,7 +42,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $stmt = $pdo->prepare("UPDATE albums SET title = ?, artist_name = ?, description = ?, genre = ?, release_year = ? WHERE id = ?");
             if ($stmt->execute([$title, $artist_name, $description, $genre, $release_year, $album_id])) {
-                $success = "Album updated successfully.";
+                
+                // Update track lyrics if provided
+                $track_lyrics = $_POST['track_lyrics'] ?? [];
+                if (is_array($track_lyrics)) {
+                    foreach ($track_lyrics as $track_id => $lyrics) {
+                        $track_id = (int)$track_id;
+                        $lyrics_trimmed = trim($lyrics);
+                        $stmt_update_lyrics = $pdo->prepare("UPDATE tracks SET lyrics = ? WHERE id = ? AND album_id = ?");
+                        $stmt_update_lyrics->execute([$lyrics_trimmed !== '' ? $lyrics_trimmed : null, $track_id, $album_id]);
+                    }
+                }
+
+                $success = "Album and track lyrics updated successfully.";
                 // Refresh album details
                 $album['title'] = $title;
                 $album['artist_name'] = $artist_name;
@@ -55,6 +67,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+// Fetch track list belonging to this album
+$stmt_tracks = $pdo->prepare("SELECT * FROM tracks WHERE album_id = ? ORDER BY track_number ASC");
+$stmt_tracks->execute([$album_id]);
+$tracks = $stmt_tracks->fetchAll();
 
 include 'views/edit_album_view.php';
 ?>
